@@ -88,7 +88,30 @@ body{font-size:17px}section{padding:52px 0}
 .top div{justify-content:center}
 .cta{width:100%}.top .cta{width:auto}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 8px 30px rgba(255,107,53,.35)}50%{box-shadow:0 8px 44px rgba(255,107,53,.7)}}
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.hero .w>*{animation:up .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero .w>:nth-child(2){animation-delay:.12s}.hero .w>:nth-child(3){animation-delay:.24s}.hero .w>:nth-child(4){animation-delay:.38s}.hero .w>:nth-child(5){animation-delay:.48s}
+.cta{transition:transform .2s,box-shadow .2s,background .2s}
+.cta:not(.sm){animation:glow 3s ease-in-out infinite}
+.cta:hover{background:#ff7d4d;animation:none;box-shadow:0 12px 40px rgba(255,107,53,.55)}
+.cta:active{transform:scale(.97)}
+.rv:not(.in){opacity:0}
+.rv.in{animation:up .75s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+.mod,.three>div,.rec figure,.vid{transition:transform .25s,border-color .25s,box-shadow .25s}
+.mod:hover,.three>div:hover,.rec figure:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.vid:hover{border-color:var(--or);transform:scale(1.03)}
+.shots img,.dash img{transition:transform .35s}
+.shots img:hover,.dash img:hover{transform:scale(1.025)}
+summary::after{transition:transform .25s}
+details[open] summary::after{content:"+";transform:rotate(45deg)}
+details[open] p{animation:fd .35s ease}
+.js .top{transform:translateY(-100%);transition:transform .35s ease}
+.js .top.show{transform:none}
+.stats b{font-variant-numeric:tabular-nums}
+.prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:var(--or);transform:scaleX(0);transform-origin:0 50%;z-index:30}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv:not(.in){opacity:1}}
 .rec{display:grid;gap:22px;margin:30px 0}.rec figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.rec img{width:100%;border-radius:10px}.rec figcaption{font-size:.95rem;margin-top:10px}.rec b{color:var(--gold)}</style>
 </head>
 <body>
@@ -274,6 +297,28 @@ body{font-size:17px}section{padding:52px 0}
 // Set your Selar checkout link once here. Every button on the page uses it.
 var SELAR_URL = "https://selar.com/YOUR-PRODUCT-LINK";
 document.querySelectorAll("[data-selar]").forEach(function(a){a.href=SELAR_URL;});
+// Motion: scroll reveals, sticky bar, progress line. Skipped for reduced-motion users.
+(function(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var de=document.documentElement,top=document.querySelector(".top");
+de.classList.add("js");
+var p=document.createElement("div");p.className="prog";document.body.appendChild(p);
+function sc(){var y=window.scrollY,m=de.scrollHeight-innerHeight;top.classList.toggle("show",y>360);p.style.transform="scaleX("+(m>0?Math.min(1,y/m):0)+")";}
+addEventListener("scroll",sc,{passive:true});sc();
+var els=document.querySelectorAll("section .w>h2,section .w>h3,section .w>p,section .w>ul,section .w>.cta,.pain li,.three>div,.stats>div,.vid,.mod,.rec figure,.shots figure,.dash,.stack,.guar,details,.ok li");
+if(!("IntersectionObserver" in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+els.forEach(function(el){var pr=el.parentNode;pr._n=(pr._n||0);el.style.setProperty("--d",((pr._n++%4)*90)+"ms");el.classList.add("rv");io.observe(el);});
+// Count-up for the stat numbers (e.g. ₦15.4M, 2,474, 7x ROAS, 800+ orders)
+var fmt=function(v,dec,com){return com?v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec}):v.toFixed(dec);};
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var d=e.target._c,t0=null;
+function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/1900),v=d.n*(1-Math.pow(1-k,3));e.target.textContent=d.pre+fmt(v,d.dec,d.com)+d.suf;if(k<1)requestAnimationFrame(step);}
+requestAnimationFrame(step);});},{threshold:.6});
+document.querySelectorAll(".stats b").forEach(function(b){var m=b.textContent.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;
+var s=m[2],dec=s.indexOf(".")>-1?s.split(".")[1].length:0;
+b._c={pre:m[1],suf:m[3],n:parseFloat(s.replace(/,/g,"")),dec:dec,com:s.indexOf(",")>-1};
+b.textContent=b._c.pre+fmt(0,dec,b._c.com)+b._c.suf;co.observe(b);});
+})();
 </script>
 </body>
 </html>
