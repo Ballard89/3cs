@@ -116,7 +116,8 @@ details[open] p{animation:fd .35s ease}
 .rec{display:grid;gap:22px;margin:30px 0}.rec figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.rec img{width:100%;border-radius:10px}.rec figcaption{font-size:.95rem;margin-top:10px}.rec b{color:var(--gold)}
 .gated{display:none}.gated.on{display:block;animation:up .8s cubic-bezier(.2,.7,.2,1) backwards}
 .kick{font-weight:700;color:var(--or);font-size:.95rem;letter-spacing:.03em;margin:0 0 14px}
-.yt{border:0!important;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.yt{border:0!important;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.55);position:relative}
+.yt iframe{position:absolute;inset:0}
 .wp{max-width:760px;margin:0 auto}
 .trk{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
 .trk i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--gold));transition:width .6s}
@@ -141,7 +142,7 @@ mark{background:linear-gradient(transparent 55%,rgba(255,215,0,.32) 55%);color:i
 <p class="kick">FREE WEBINAR · For Nigerian business owners who sell online</p>
 <h1>Your Facebook Ads Stopped Working Because The Rules Changed. Here’s The 3-Part Fix Behind 2,474+ Orders On ₦15.4M Of Ad Spend</h1>
 <p class="sub">Watch this free webinar to see why you keep burning money on Meta ads, and the exact system that cuts your cost per customer, lifts your ROAS and makes your campaigns scalable again.</p>
-<div class="yt" id="yt"><span>Loading webinar…</span></div>
+<div class="yt" id="yt"><span id="yt-load">Loading webinar…</span></div>
 <noscript><iframe src="https://www.youtube.com/embed/6mmLnErhi7M?rel=0" title="3C’s AI Sales Accelerator webinar" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe></noscript>
 <div class="wp"><div class="trk"><i id="wbar"></i></div><p id="wtxt" aria-live="polite">Stay with the webinar. Your enrollment link unlocks after 70 minutes of watching.</p></div>
 </div></header>
@@ -347,7 +348,7 @@ fr.setAttribute("allowfullscreen","");fr.referrerPolicy="strict-origin-when-cros
 fr.src=YT+"/embed/"+VID+"?"+q;box.appendChild(fr);
 function post(m){try{fr.contentWindow.postMessage(JSON.stringify(m),YT);}catch(e){}}
 function listen(){post({event:"listening",id:1,channel:"widget"});post({event:"command",func:"addEventListener",args:["onStateChange"],id:1,channel:"widget"});}
-fr.onload=function(){listen();var n=0,iv=setInterval(function(){if(got||++n>12)clearInterval(iv);else listen();},1000);};
+fr.onload=function(){var l=document.getElementById("yt-load");if(l)l.remove();listen();var n=0,iv=setInterval(function(){if(got||++n>12)clearInterval(iv);else listen();},1000);};
 addEventListener("message",function(e){
 if(e.origin!==YT||e.source!==fr.contentWindow)return;
 var d;try{d=JSON.parse(e.data);}catch(x){return;}
