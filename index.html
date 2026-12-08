@@ -187,7 +187,7 @@ body{font-size:17px}.blk{padding:60px 0}.hero{padding-top:34px}
 </div></header>
 
 <!-- ===== UNLOCKS AFTER THE WEBINAR HAS BEEN WATCHED ===== -->
-<main id="gate" class="gated">
+<main id="gate">
 <div class="top"><div><span><b>Pre-launch price: ₦14,999</b> · first 25 buyers get the 24-hour bonuses</span><a class="cta sm" href="#" data-selar>Get instant access</a></div></div>
 <section class="blk open" id="letter"><div class="w">
 <p>Dear Business Owner,</p>
@@ -381,31 +381,17 @@ body{font-size:17px}.blk{padding:60px 0}.hero{padding-top:34px}
 <footer>Results shown are from real students and the author’s campaigns. Individual results vary with product, offer, budget and implementation. Not affiliated with or endorsed by Meta, TikTok or YouTube.<br>© 3C’s AI Sales Accelerator. All rights reserved.</footer>
 </main>
 
-<div class="toast" id="toast" role="status"><span>🔓 Your enrollment offer is now unlocked</span><a href="#letter" id="go">Take me there</a></div>
 
 <script>
 (function(){
-var SELAR_URL="https://selar.com/6884947929",VID="6mmLnErhi7M",NEED=4200,KEY="3cs_letter_v1",YT="https://www.youtube.com";
+var SELAR_URL="https://selar.com/6884947929",VID="6mmLnErhi7M",KEY="3cs_letter_v1",YT="https://www.youtube.com";
 var $=function(i){return document.getElementById(i);};
-var gate=$("gate"),stage=$("stage"),player=$("player"),cvt=$("cvt"),toast=$("toast");
+var gate=$("gate"),stage=$("stage"),player=$("player"),cvt=$("cvt");
 var st={w:0,p:0},open=false,got=false,last=null,ps=-1,saved=0,t0=Date.now(),ready=false,want=false,playing=false,muted=false,nt;
 try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.w>=0)st=s;}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 if(st.p>10)cvt.textContent="Tap to continue where you stopped";
-function unlock(live){
-if(open)return;open=true;save();
 document.querySelectorAll("[data-selar]").forEach(function(a){a.href=SELAR_URL;a.target="_blank";a.rel="noopener";});
-gate.classList.add("on");
-if(live){toast.classList.add("on");setTimeout(function(){toast.classList.remove("on");},10000);}
-}
-function tick(){
-if(Date.now()-saved>5000){saved=Date.now();save();}
-if(st.w>=NEED)unlock(true);
-}
-$("go").onclick=function(e){e.preventDefault();$("letter").scrollIntoView({behavior:"smooth"});toast.classList.remove("on");};
-if(st.w>=NEED)unlock(false);
-// Owner preview: add #unlock to the page link to see the full letter
-function chk(){if(location.hash==="#unlock")unlock(false);}chk();addEventListener("hashchange",chk);
 addEventListener("pagehide",save);
 document.addEventListener("visibilitychange",function(){if(document.hidden)save();});
 
@@ -445,12 +431,9 @@ if(typeof i==="number"){stateChange(i);return;}
 if(i.playerState!==undefined)stateChange(i.playerState);
 if(typeof i.currentTime==="number"){
 var t=i.currentTime;
-if(ps===1&&last!==null){var dt=t-last;if(dt>0&&dt<3)st.w+=dt;}
-last=t;if(ps!==0)st.p=t;tick();
+last=t;if(ps!==0)st.p=t;if(Date.now()-saved>5000){saved=Date.now();save();}
 }
 });
-// Fallback if the player cannot report progress: count visible time on page
-setInterval(function(){if(!open&&!got&&Date.now()-t0>25000&&document.visibilityState==="visible"){st.w+=1;tick();}},1000);
 
 // Motion: scroll reveals, sticky bar, progress line. Skipped for reduced-motion users.
 (function(){
